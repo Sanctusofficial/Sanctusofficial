@@ -66,6 +66,13 @@ export async function POST(request: Request) {
         { status: 403 },
       )
     }
+    // Safety net: never take registrations once an event is over (12h after it starts).
+    if (event.starts_at && Date.parse(event.starts_at) + 12 * 60 * 60 * 1000 < Date.now()) {
+      return NextResponse.json(
+        { error: 'This event has ended, so registration is closed.' },
+        { status: 403 },
+      )
+    }
 
     // 2. Release spots whose payment time ran out, before checking anything else.
     //    Old registrations have no expiry time, so they are never touched.
