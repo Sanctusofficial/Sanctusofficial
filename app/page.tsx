@@ -108,7 +108,7 @@ export default async function HomePage() {
               {stats.map((s) => (
                 <div key={s.label}>
                   <dt className="sr-only">{s.label}</dt>
-                  <dd className="stat-number font-display text-5xl sm:text-6xl">{s.value.toLocaleString()}</dd>
+                  <dd className="stat-number text-4xl sm:text-5xl">{s.value.toLocaleString()}</dd>
                   <dd className="mt-2 text-sm text-muted-foreground">{s.label}</dd>
                 </div>
               ))}
@@ -200,7 +200,7 @@ export default async function HomePage() {
           <section id="fame" className="reveal scroll-mt-16 px-6 pb-20 sm:pb-24">
             <div className="mx-auto max-w-5xl">
               <SectionTitle kicker="Hall of fame" title="Legends of the Mixer" />
-              <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <ul className="flex flex-wrap justify-center gap-4 [&>li]:w-full sm:[&>li]:w-[calc(50%-0.5rem)] lg:[&>li]:w-[calc(25%-0.75rem)]">
                 {fame.bingoChampion && (
                   <li className="neon-border rounded-3xl p-6 text-center">
                     <Crown className="mx-auto size-8 text-yellow-400" aria-hidden="true" />

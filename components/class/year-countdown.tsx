@@ -33,7 +33,7 @@ export function YearCountdown() {
     <div className="flex items-end justify-center gap-3 sm:gap-5" aria-label="Countdown to 2030">
       {units.map(([label, value]) => (
         <div key={label} className="min-w-14 text-center sm:min-w-20">
-          <div className="stat-number font-display text-4xl leading-none sm:text-6xl">
+          <div className="stat-number text-3xl leading-none sm:text-5xl">
             {value === undefined ? '--' : label === 'days' ? value.toLocaleString() : String(value).padStart(2, '0')}
           </div>
           <div className="mt-2 text-[10px] uppercase tracking-[0.3em] text-muted-foreground sm:text-xs">{label}</div>
