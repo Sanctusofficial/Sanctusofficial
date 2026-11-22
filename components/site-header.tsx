@@ -3,13 +3,13 @@ import Link from 'next/link'
 import { SITE } from '@/lib/site-content'
 
 const LINKS = [
-  { href: '/#events', label: 'Events' },
   { href: '/#about', label: 'About' },
+  { href: '/#events', label: 'Events' },
+  { href: '/memories', label: 'Memories' },
+  { href: '/#shoutouts', label: 'Shoutouts' },
+  { href: '/games', label: 'Games' },
   { href: '/status', label: 'Status' },
   { href: '/account', label: 'Passport' },
-  { href: '/memories', label: 'Memories' },
-  { href: '/games', label: 'Games' },
-  { href: '/play', label: 'Bingo' },
 ]
 
 export function SiteHeader() {

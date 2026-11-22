@@ -1,50 +1,27 @@
 // All the words on the landing page live here, so editing copy never means
-// touching layout code.
-//
-// TODO(copy): Everything marked PLACEHOLDER was written as a starting point.
-// Check it and replace it with the real wording before launch.
+// touching layout code. Everything below is based on real facts about the set;
+// keep it that way (no made-up claims, names or links).
 
 export const SITE = {
   name: "SEES'30",
+  kicker: 'Electrical & Computer Engineering · UNILAG',
+  tagline: 'The class of 2030.',
+  intro: 'Our events, our photos and the people who make the set what it is, in one place.',
 
-  // PLACEHOLDER: short line shown above the big title.
-  kicker: 'Elect & Computer · UNILAG',
-
-  // PLACEHOLDER: the main one-liner under the title.
-  tagline: 'Events by the set, for the set.',
-
-  // PLACEHOLDER: the paragraph in the hero.
-  intro:
-    "Lectures, labs and late-night assignments are only half the story. SEES'30 events are where the set gets together to unwind, link up and make the memories worth graduating with.",
+  // Members in the SEES'30 class group chat (Nov 2026). Update when it changes.
+  gcMembers: 251,
 
   about: {
-    // PLACEHOLDER
-    heading: "What is SEES'30?",
-    // PLACEHOLDER
-    body: "SEES'30 is the Electrical and Computer Engineering class set graduating in 2030. This is our home for everything we host together: hangouts, games days, parties and more. Every event lives here, and registering takes less than a minute.",
-    // PLACEHOLDER: three short points about what the events are for.
-    pillars: [
-      {
-        icon: 'unwind',
-        title: 'Unwind',
-        body: 'A break from the shege. Good music, good food and zero assignments.',
-      },
-      {
-        icon: 'connect',
-        title: 'Connect',
-        body: 'Meet people from both departments you never got to talk to in class.',
-      },
-      {
-        icon: 'memories',
-        title: 'Make memories',
-        body: 'The stories the set will still be telling at the final-year dinner.',
-      },
+    heading: 'Who we are',
+    paragraphs: [
+      "SEES'30 is the set of Electrical & Electronics and Computer Engineering students at UNILAG graduating in 2030. There are 251 of us in the class group chat, across both departments.",
+      'Most of us first met in lecture halls and the GC. This site is for everything that happens outside them: the hangouts, the games, the photos and the people worth knowing.',
+      "Our first event, the SEES'30 Mixer, held at HRDC on 21 November 2026. 57 of us came through, played Mystery Guest Bingo and made 325 new connections in one afternoon. We're just getting started.",
     ],
   },
 
-  // Optional links shown in the footer, e.g.
-  // { label: 'Instagram', href: 'https://instagram.com/yourhandle' }
-  // Left empty so no made-up links go live.
+  // Links shown in the footer, e.g. { label: 'Instagram', href: 'https://instagram.com/yourhandle' }.
+  // Left empty until the real links are confirmed, so no made-up links go live.
   socials: [] as { label: string; href: string }[],
 } as const
 

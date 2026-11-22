@@ -61,6 +61,13 @@ export default async function AdminPage({
         <span className="mt-1 block font-sans text-sm text-muted-foreground">Volts · Amps · Tesla · Ohms. The public board is at /games.</span>
       </a>
       <a
+        href={`/admin/class?key=${encodeURIComponent(params.key as string)}`}
+        className="block rounded-2xl border border-primary/40 bg-card p-5 font-display text-xl text-primary"
+      >
+        Class site: exco, spotlights, shoutouts, birthdays →
+        <span className="mt-1 block font-sans text-sm text-muted-foreground">Everything on the home page that isn&apos;t automatic. Approve shoutouts here.</span>
+      </a>
+      <a
         href={`/admin/memories?key=${encodeURIComponent(params.key as string)}`}
         className="block rounded-2xl border border-secondary/40 bg-card p-5 font-display text-xl text-secondary"
       >

@@ -274,3 +274,68 @@ html {
   scroll-behavior: smooth;
 }
 
+
+/* ---------- Class site polish (home page redesign) ---------- */
+@layer utilities {
+  /* Sections fade/slide in as they scroll into view (CSS-only; browsers without
+     scroll timelines simply show them). */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+  }
+  @keyframes reveal-up {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Endless photo strip. The track holds the photos twice. */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 60s linear infinite;
+  }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+
+  /* Neon gradient border for highlight cards. */
+  .neon-border {
+    position: relative;
+    isolation: isolate;
+  }
+  .neon-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(135deg, oklch(0.73 0.24 355 / 80%), oklch(0.75 0.22 145 / 60%), oklch(0.6 0.2 300 / 70%));
+    opacity: 0.55;
+    transition: opacity 0.3s ease;
+  }
+  .neon-border:hover::before { opacity: 1; }
+  .neon-border::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--card);
+  }
+
+  .stat-number {
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(180deg, oklch(0.97 0.01 300), oklch(0.73 0.24 355));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .marquee-track, .glitch-text::before, .glitch-text::after { animation: none !important; }
+  }
+}
