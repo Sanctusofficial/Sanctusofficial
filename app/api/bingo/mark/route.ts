@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
 
+import { CLOSED_MESSAGE, isGameOpen } from '@/lib/game-settings'
+
 import { BINGO_ICEBREAKERS } from '@/lib/bingo-prompts'
 import { createServiceClient } from '@/lib/supabase-server'
 
@@ -19,6 +21,7 @@ const MESSAGES: Record<string, string> = {
 
 // POST { token, slot, action: 'draw' | 'skip' | 'scan', code? }
 export async function POST(request: Request) {
+  if (!(await isGameOpen('bingo'))) return NextResponse.json({ error: CLOSED_MESSAGE.bingo, reason: 'closed' }, { status: 403 })
   try {
     const body = await request.json()
     const supabase = createServiceClient()

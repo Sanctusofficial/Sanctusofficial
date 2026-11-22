@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
 
+import { CLOSED_MESSAGE, isGameOpen } from '@/lib/game-settings'
+
 import { createServiceClient } from '@/lib/supabase-server'
 
 export const dynamic = 'force-dynamic'
@@ -7,6 +9,7 @@ export const dynamic = 'force-dynamic'
 // POST { email, matric, food, fact } -> { token, code, name }.
 // Re-joining on another phone with the same email + matric returns the same player.
 export async function POST(request: Request) {
+  if (!(await isGameOpen('bingo'))) return NextResponse.json({ error: CLOSED_MESSAGE.bingo, reason: 'closed' }, { status: 403 })
   try {
     const body = await request.json()
     const { data, error } = await createServiceClient().rpc('bingo_join', {

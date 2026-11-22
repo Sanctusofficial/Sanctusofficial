@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 
 import { isAdmin } from '@/lib/admin-key'
+import { isGameOpen } from '@/lib/game-settings'
 import { getQuizState } from '@/lib/quiz'
 import { createServiceClient } from '@/lib/supabase-server'
 
@@ -27,6 +28,9 @@ export async function POST(request: Request) {
     const now = new Date().toISOString()
 
     if (action === 'next') {
+      if (!(await isGameOpen('quiz'))) {
+        return NextResponse.json({ error: 'The quiz is closed. Reopen it under "Games on the site" first.' }, { status: 409 })
+      }
       // Questions are played in position order; "next" after the last one ends the quiz.
       const { data: session } = await db.from('quiz_session').select('question_number').eq('id', 1).single()
       const played = session?.question_number ?? 0

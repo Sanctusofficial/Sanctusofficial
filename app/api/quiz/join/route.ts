@@ -1,11 +1,14 @@
 import { NextResponse } from 'next/server'
 
+import { CLOSED_MESSAGE, isGameOpen } from '@/lib/game-settings'
+
 import { createServiceClient } from '@/lib/supabase-server'
 
 export const dynamic = 'force-dynamic'
 
 // POST { name, team } -> { token, id, name, team }. The token stays on the phone.
 export async function POST(request: Request) {
+  if (!(await isGameOpen('quiz'))) return NextResponse.json({ error: CLOSED_MESSAGE.quiz, reason: 'closed' }, { status: 403 })
   try {
     const body = await request.json()
     const { data, error } = await createServiceClient().rpc('quiz_join', {

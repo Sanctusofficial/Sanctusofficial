@@ -38,6 +38,54 @@ function useAdminFetch(adminKey: string) {
   )
 }
 
+// ---------- Games on/off ----------
+function GameSwitches({ adminKey }: { adminKey: string }) {
+  const api = useAdminFetch(adminKey)
+  const [settings, setSettings] = useState<{ quiz: boolean; bingo: boolean } | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    api<{ quiz: boolean; bingo: boolean }>('/api/admin/game-settings').then(setSettings).catch((e) => setError((e as Error).message))
+  }, [api])
+
+  async function toggle(key: 'quiz' | 'bingo') {
+    if (!settings) return
+    setBusy(true)
+    setError('')
+    try {
+      setSettings(await api('/api/admin/game-settings', 'POST', { key, open: !settings[key] }))
+    } catch (e) {
+      setError((e as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <section className={card}>
+      <h2 className="font-display text-2xl text-secondary">Games on the site</h2>
+      <p className="mt-1 text-sm text-muted-foreground">Closed games show a &quot;closed&quot; notice and refuse new joins, answers and scans. Leaderboards stay visible.</p>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        {([['quiz', 'SEES Quiz (/quiz)'], ['bingo', 'Mystery Guest Bingo (/play)']] as const).map(([key, label]) => (
+          <div key={key} className="flex items-center justify-between gap-3 rounded-xl border border-border p-3">
+            <span className="text-sm">
+              <b>{label}</b>
+              <span className={`ml-2 rounded-full px-2 py-0.5 text-xs font-semibold ${settings?.[key] ? 'bg-green-600 text-white' : 'bg-muted text-muted-foreground'}`}>
+                {settings ? (settings[key] ? 'OPEN' : 'CLOSED') : '…'}
+              </span>
+            </span>
+            <button type="button" disabled={busy || !settings} onClick={() => void toggle(key)} className="shrink-0 rounded-lg border px-3 py-2 text-sm disabled:opacity-50">
+              {settings?.[key] ? 'Close' : 'Open'}
+            </button>
+          </div>
+        ))}
+      </div>
+      {error && <p role="alert" className="mt-2 text-sm text-amber-500">{error}</p>}
+    </section>
+  )
+}
+
 // ---------- Award points ----------
 function PointsPanel({ adminKey, teams, games }: { adminKey: string; teams: Team[]; games: Game[] }) {
   const api = useAdminFetch(adminKey)
@@ -418,6 +466,7 @@ export function AdminGames({ adminKey, teams, games }: { adminKey: string; teams
         <h1 className="font-display text-3xl text-primary">Team games admin</h1>
         <a href="/games" target="_blank" className="text-sm text-primary underline">Open public leaderboard ↗</a>
       </div>
+      <GameSwitches adminKey={adminKey} />
       <PointsPanel adminKey={adminKey} teams={teams} games={games} />
       <QuizHost adminKey={adminKey} />
       <QuestionEditor adminKey={adminKey} />
